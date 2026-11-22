@@ -1,5 +1,7 @@
 package ru.komarov.main;
 
+import ru.komarov.generics.Flow;
+
 import java.util.List;
 
 class Main {
@@ -13,29 +15,18 @@ class Main {
         MainTest.task6_2_2();
         MainTest.task6_2_3();
         MainTest.task6_2_4();
-        MainTest.task6_3_1();
-        MainTest.task6_3_2();
-        MainTest.task6_3_3();
-        MainTest.task6_3_4();
         MainTest.taskClosedLineIterator();
         MainTest.taskMixedLine();
 
-        Helper<Integer> h1 = summator(List.of(1, 2, 3));
-        System.out.println(h1.getRes());
-
-        Helper<Integer> h2 = summator(List.of());
-        System.out.println(h2.getRes());
-    
-    }
-
-    public static Helper<Integer> summator(List<Integer> list){
-        if (list == null || list.isEmpty()){
-            return Helper.empty();
-        }
-        int res = 0;
-        for (int i = 0; i < list.size(); i++) {
-            res+=list.get(i);
-        }
-        return Helper.of(res);
+        //есть лист строк, убираем оттуда пустые, убираем все что начинается с буквы, оставшиеся парсим в числа
+        //числа складываем, выводим на экран
+        int res = Flow.of(List.of("dsfsd", "", "12", "5", "7"))
+                .filter(x->!x.isBlank())
+                .filter(x -> Character.isDigit(x.charAt(0)))
+                .map(x -> Integer.parseInt(x))
+                .reduce((x, y)-> x + y)
+                .get()
+                .orElse(0);
+        System.out.println(res);
     }
 }

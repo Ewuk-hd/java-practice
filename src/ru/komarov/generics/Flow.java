@@ -15,9 +15,9 @@ import java.util.function.*;
 public class Flow<T> {
     private final List<T> value;
     private final List lstActions = new ArrayList();
-    private BinaryOperator<T> reducer;  //запомненный reduce
-    private Supplier creator;           //запомненный collect: как создать коллекцию
-    private BiConsumer accumulator;     //запомненный collect: как добавить элемент
+    private BinaryOperator<T> reducer;
+    private Supplier creator;
+    private BiConsumer accumulator;
 
     private Flow(List<T> value) {
         this.value = new ArrayList<>(value);
@@ -37,19 +37,18 @@ public class Flow<T> {
         return this;
     }
 
-    //Применяет все сохранённые действия по порядку к каждому элементу - O(n * число действий) = O(n)
     private List<T> apply() {
         List<T> result = new ArrayList<>();
         for (Object item : value) {
             boolean keep = true;
             for (Object action : lstActions) {
                 if (action instanceof Predicate) {
-                    if (!((Predicate<Object>) action).test(item)) { //фильтр не пропустил - элемент выкидываем
+                    if (!((Predicate<Object>) action).test(item)) {
                         keep = false;
                         break;
                     }
                 } else {
-                    item = ((Function<Object, Object>) action).apply(item); //map - заменяем элемент результатом
+                    item = ((Function<Object, Object>) action).apply(item);
                 }
             }
             if (keep) result.add((T) item);

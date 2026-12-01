@@ -1,6 +1,10 @@
 package ru.komarov.main;
 
+import ru.komarov.animals.*;
+import ru.komarov.animals.Parrotp.CatParrot;
+
 import ru.komarov.generics.Flow;
+
 
 import java.util.List;
 
@@ -28,5 +32,43 @@ class Main {
                 .get()
                 .orElse(0);
         System.out.println(res);
+
+
+        Cat cat = new Cat("Barsik");
+        Catc catf = new Catc(cat);
+        test(catf);
+        System.out.println(catf.getCount());
+
+        Catv catv = new Catv(cat);
+        test(catv);
+
+//        CatAll catAll = new CatAll(cat);
+//        test(catAll);
+//        System.out.println(catAll.getCount());
+
+        Catv supaCat = new Catv(catf);//Отдельный класс даже не нужен для кота, который умеет и считать и говорить Внимание!
+        System.out.println(catf.getCount());
+
+        Parrotp p = new Parrotp();
+        ParrotMeow pm = new ParrotMeow(p);
+
+        test(pm);
+        //Адаптер, прокси, декоратор - изучить
+
+        CatParrot catp = new CatParrot(supaCat);
     }
+    public static void test(Meowable m){
+        m.meow();
+        m.meow();
+    }
+
+    public void test2(Parrotp p){
+        p.sing();
+    }
+
+    //В теории можно отказаться от наследования и делать все только через интерфейсы
+
+    //Не по теме: аспектно ориентированное программирование
+
+
 }
